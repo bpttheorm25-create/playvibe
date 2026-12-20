@@ -877,3 +877,189 @@ void showMessage(BuildContext context, String message) {
     SnackBar(content: Text(message)),
   );
 }
+
+class BFFScreen extends StatelessWidget {
+  const BFFScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFFF6F0FF),
+      appBar: AppBar(
+        title: const Text('Best Friends Forever'),
+        backgroundColor: const Color(0xFF8254E8),
+        foregroundColor: Colors.white,
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(20),
+        children: [
+          Container(
+            padding: const EdgeInsets.all(24),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                colors: [Color(0xFF9E76F7), Color(0xFFFF8FC8)],
+              ),
+              borderRadius: BorderRadius.circular(25),
+            ),
+            child: const Column(
+              children: [
+                Text('💜', style: TextStyle(fontSize: 60)),
+                Text(
+                  'BFF Relationship',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                SizedBox(height: 12),
+                Text(
+                  'Friendship • Memories • Forever',
+                  style: TextStyle(color: Colors.white),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 20),
+          const Text(
+            'Relationship Types',
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 12),
+          relationshipTile(context, '💕', 'Besties'),
+          relationshipTile(context, '👦', 'Bro'),
+          relationshipTile(context, '👧', 'Sis'),
+          relationshipTile(context, '🤝', 'Confidant'),
+          relationshipTile(context, '🌟', 'Apprentice'),
+          relationshipTile(context, '🧑‍🤝‍🧑', 'Sibling'),
+          const SizedBox(height: 20),
+          const Text(
+            'BFF Requirements',
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 10),
+          const Text('• Gift 4,000 Gold through the BFF Auction Room.'),
+          const Text('• Or reach 1,000 Guard Charms and use a BFF token.'),
+          const Text('• Both friends approve the direct token request.'),
+          const SizedBox(height: 20),
+          FilledButton(
+            onPressed: () => showMessage(
+              context,
+              'BFF relationship backend integration required',
+            ),
+            child: const Text('Send BFF Request'),
+          ),
+          const SizedBox(height: 12),
+          OutlinedButton(
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => const BFFCertificate(),
+              ),
+            ),
+            child: const Text('View BFF Certificate'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget relationshipTile(
+    BuildContext context,
+    String emoji,
+    String title,
+  ) {
+    return Card(
+      child: ListTile(
+        leading: Text(emoji, style: const TextStyle(fontSize: 28)),
+        title: Text(title),
+        trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+        onTap: () => showMessage(context, '$title selected'),
+      ),
+    );
+  }
+}
+
+class BFFCertificate extends StatelessWidget {
+  const BFFCertificate({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFF281746),
+      appBar: AppBar(
+        backgroundColor: const Color(0xFF281746),
+        foregroundColor: Colors.white,
+        title: const Text('BFF Certificate'),
+      ),
+      body: Center(
+        child: Container(
+          margin: const EdgeInsets.all(20),
+          padding: const EdgeInsets.all(24),
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(
+              colors: [Color(0xFFFFD9EF), Color(0xFFE3D4FF)],
+            ),
+            borderRadius: BorderRadius.circular(28),
+            border: Border.all(color: const Color(0xFFFFC94A), width: 4),
+          ),
+          child: const Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text('🌸 💜 🌸', style: TextStyle(fontSize: 36)),
+              SizedBox(height: 15),
+              Text(
+                'CERTIFICATE OF BFF',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 25,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF7543B5),
+                ),
+              ),
+              SizedBox(height: 15),
+              Text(
+                'Congratulations!',
+                style: TextStyle(fontSize: 22),
+              ),
+              Text(
+                'You have created a special friendship.',
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(height: 25),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  Column(
+                    children: [
+                      CircleAvatar(
+                        radius: 35,
+                        child: Icon(Icons.person, size: 35),
+                      ),
+                      Text('Friend 1'),
+                    ],
+                  ),
+                  Text('💞', style: TextStyle(fontSize: 35)),
+                  Column(
+                    children: [
+                      CircleAvatar(
+                        radius: 35,
+                        child: Icon(Icons.person, size: 35),
+                      ),
+                      Text('Friend 2'),
+                    ],
+                  ),
+                ],
+              ),
+              SizedBox(height: 25),
+              Text('BFF Level 1'),
+              Text('PlayVibe • Friendship Forever'),
+              SizedBox(height: 20),
+              Text('🌷 ✨ 🌷', style: TextStyle(fontSize: 30)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
