@@ -168,7 +168,7 @@ class RoomsPage extends StatelessWidget {
     color: Colors.white,
     child: ListTile(
       leading: CircleAvatar(
-        backgroundColor: color.withValues(alpha: 0.15),
+        backgroundColor: color.withOpacity(0.15),
         child: Icon(Icons.mic, color: color),
       ),
       title: Text(name),
