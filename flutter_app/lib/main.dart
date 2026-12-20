@@ -174,22 +174,96 @@ class WalletPage extends StatelessWidget {
   );
 }
 
+
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
+
   @override
-  Widget build(BuildContext context) => ListView(padding: const EdgeInsets.all(18), children: [
-    const SectionTitle('My profile'),
-    const SizedBox(height: 16),
-    const Center(child: CircleAvatar(radius: 42, child: Icon(Icons.person, size: 42))),
-    const SizedBox(height: 12),
-    const Center(child: Text('Guest Player', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold))),
-    const Center(child: Text('ID: DEMO-001')),
-    const SizedBox(height: 20),
-    const ListTile(leading: Icon(Icons.edit), title: Text('Edit profile')),
-    const ListTile(leading: Icon(Icons.people), title: Text('Friends')),
-    const ListTile(leading: Icon(Icons.settings), title: Text('Settings')),
-    const ListTile(leading: Icon(Icons.shield), title: Text('Safety & privacy')),
-  ]);
+  Widget build(BuildContext context) => ListView(
+    padding: const EdgeInsets.all(18),
+    children: [
+      const SectionTitle('My profile'),
+      const SizedBox(height: 16),
+
+      const Center(
+        child: CircleAvatar(
+          radius: 48,
+          backgroundColor: Color(0xFFE8DFFF),
+          child: Icon(Icons.person, size: 50),
+        ),
+      ),
+
+      const SizedBox(height: 12),
+
+      const Center(
+        child: Text('Guest Player',
+          style: TextStyle(fontSize: 22,
+            fontWeight: FontWeight.bold)),
+      ),
+
+      const Center(child: Text('ID: DEMO-001')),
+
+      const SizedBox(height: 20),
+
+      Card(
+        child: Padding(
+          padding: const EdgeInsets.all(18),
+          child: Row(
+            children: [
+              const Icon(Icons.diamond,
+                color: Colors.pink, size: 38),
+              const SizedBox(width: 15),
+              const Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('My Charms',
+                    style: TextStyle(fontSize: 16,
+                      fontWeight: FontWeight.bold)),
+                  Text('0 Charms collected',
+                    style: TextStyle(fontSize: 20,
+                      color: Colors.pink)),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+
+      const SizedBox(height: 12),
+
+      const ListTile(
+        leading: Icon(Icons.card_giftcard),
+        title: Text('Gifts received'),
+        subtitle: Text('View your gift collection'),
+      ),
+
+      const ListTile(
+        leading: Icon(Icons.auto_awesome),
+        title: Text('Profile effects'),
+        subtitle: Text('Unlock special profile animations'),
+      ),
+
+      const ListTile(
+        leading: Icon(Icons.edit),
+        title: Text('Edit profile'),
+      ),
+
+      const ListTile(
+        leading: Icon(Icons.people),
+        title: Text('Friends'),
+      ),
+
+      const ListTile(
+        leading: Icon(Icons.settings),
+        title: Text('Settings'),
+      ),
+
+      const ListTile(
+        leading: Icon(Icons.shield),
+        title: Text('Safety & privacy'),
+      ),
+    ],
+  );
 }
 
 class RoomCard extends StatelessWidget {
