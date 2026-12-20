@@ -125,19 +125,53 @@ class GamesPage extends StatelessWidget {
   ]);
 }
 
+
 class WalletPage extends StatelessWidget {
   const WalletPage({super.key});
+
   @override
-  Widget build(BuildContext context) => ListView(padding: const EdgeInsets.all(18), children: [
-    const SectionTitle('Wallet & VIP'),
-    Card(child: Padding(padding: const EdgeInsets.all(22), child: Column(children: const [
-      Icon(Icons.diamond, size: 48, color: Color(0xFF7C4DFF)),
-      SizedBox(height: 8), Text('0 Coins', style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold)),
-      Text('Demo wallet — no real purchases enabled'),
-    ]))),
-    const ListTile(leading: Icon(Icons.card_giftcard), title: Text('Send gifts'), subtitle: Text('Coming in a later build')),
-    const ListTile(leading: Icon(Icons.workspace_premium), title: Text('VIP membership'), subtitle: Text('Coming in a later build')),
-  ]);
+  Widget build(BuildContext context) => ListView(
+    padding: const EdgeInsets.all(18),
+    children: [
+      const SectionTitle('Coin Wallet'),
+      Card(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(children: const [
+            Icon(Icons.monetization_on, size: 55, color: Colors.amber),
+            SizedBox(height: 10),
+            Text('10,000 Coins',
+              style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold)),
+            Text('PlayVibe Coin Balance'),
+          ]),
+        ),
+      ),
+      const SizedBox(height: 20),
+      const SectionTitle('Deposit Coins'),
+      _coinPackage('1,000 Coins', '₹49'),
+      _coinPackage('5,000 Coins', '₹199'),
+      _coinPackage('10,000 Coins', '₹399'),
+      _coinPackage('50,000 Coins', '₹1,499'),
+      const SizedBox(height: 20),
+      const ListTile(
+        leading: Icon(Icons.card_giftcard),
+        title: Text('Send Coins & Gifts'),
+        subtitle: Text('Coming soon'),
+      ),
+    ],
+  );
+
+  Widget _coinPackage(String coins, String price) => Card(
+    child: ListTile(
+      leading: const Icon(Icons.monetization_on, color: Colors.amber, size: 35),
+      title: Text(coins, style: const TextStyle(fontWeight: FontWeight.bold)),
+      subtitle: Text(price),
+      trailing: FilledButton(
+        onPressed: () => {},
+        child: const Text('Deposit'),
+      ),
+    ),
+  );
 }
 
 class ProfilePage extends StatelessWidget {
@@ -338,13 +372,13 @@ class _FamilyPageState extends State<FamilyPage> {
               child: Icon(Icons.savings, color: Colors.white)),
             title: const Text('Family Fund',
               style: TextStyle(fontWeight: FontWeight.bold)),
-            subtitle: Text('$gold Gold  •  Demo balance'),
+            subtitle: Text('$gold Coins  •  Demo balance'),
             trailing: FilledButton(
               onPressed: () => showDialog(
                 context: context,
                 builder: (_) => AlertDialog(
-                  title: const Text('Donate Gold'),
-                  content: const Text('Donate 10 Gold to Family Fund?'),
+                  title: const Text('Donate Coins'),
+                  content: const Text('Donate 10 Coins to Family Fund?'),
                   actions: [
                     TextButton(
                       onPressed: () => Navigator.pop(context),
