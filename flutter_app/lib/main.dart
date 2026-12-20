@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 
 void main() => runApp(const PlayVibeApp());
 
-const cyan = Color(0xFF00C9E8);
-const navy = Color(0xFF171936);
+const purple = Color(0xFF8254E8);
+const pink = Color(0xFFFF65A7);
+const navy = Color(0xFF19162D);
+const gold = Color(0xFFFFC94A);
+const bg = Color(0xFFF6F3FC);
 
 class PlayVibeApp extends StatelessWidget {
   const PlayVibeApp({super.key});
@@ -14,326 +17,863 @@ class PlayVibeApp extends StatelessWidget {
       title: 'PlayVibe',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        scaffoldBackgroundColor: Colors.white,
-        colorScheme: ColorScheme.fromSeed(seedColor: cyan),
+        scaffoldBackgroundColor: bg,
+        colorScheme: ColorScheme.fromSeed(seedColor: purple),
+        useMaterial3: true,
       ),
-      home: const PlayVibeShell(),
+      home: const MainShell(),
     );
   }
 }
 
-class LoginPage extends StatelessWidget {
-  const LoginPage({super.key});
-
-  void msg(BuildContext context, String text) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('$text login setup pending')),
-    );
-  }
+class MainShell extends StatefulWidget {
+  const MainShell({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: Column(
-          children: [
-            Align(
-              alignment: Alignment.topRight,
-              child: TextButton(
-                onPressed: () => msg(context, 'Help'),
-                child: const Text('Help'),
-              ),
-            ),
-            const Spacer(),
-            Container(
-              width: 120,
-              height: 120,
-              decoration: BoxDecoration(
-                color: cyan,
-                borderRadius: BorderRadius.circular(30),
-              ),
-              child: const Icon(Icons.face, size: 85, color: Colors.white),
-            ),
-            const SizedBox(height: 20),
-            const Text(
-              'PlayVibe',
-              style: TextStyle(fontSize: 40, fontWeight: FontWeight.bold),
-            ),
-            const Text('Party Game & Voice Chat'),
-            const Spacer(flex: 2),
-            loginButton(context, 'Sign in with Google',
-                Icons.g_mobiledata, Colors.red),
-            loginButton(context, 'Sign in with Facebook',
-                Icons.facebook, Colors.blue),
-            const SizedBox(height: 25),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                loginIcon(context, Icons.history, 'Last Sign'),
-                const SizedBox(width: 45),
-                loginIcon(context, Icons.close, 'X'),
-              ],
-            ),
-            const Spacer(),
-            const Padding(
-              padding: EdgeInsets.all(20),
-              child: Text(
-                'Login means you agree to Terms of Service '
-                'and Privacy Policy',
-                textAlign: TextAlign.center,
-                style: TextStyle(color: Colors.grey),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget loginButton(
-      BuildContext context, String text, IconData icon, Color color) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 8),
-      child: OutlinedButton(
-        onPressed: () => msg(context, text),
-        style: OutlinedButton.styleFrom(
-          minimumSize: const Size(double.infinity, 62),
-          shape: const StadiumBorder(),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(icon, color: color, size: 32),
-            const SizedBox(width: 15),
-            Text(text, style: const TextStyle(color: Colors.black)),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget loginIcon(BuildContext context, IconData icon, String label) {
-    return Column(
-      children: [
-        CircleAvatar(
-          radius: 32,
-          backgroundColor: Colors.grey.shade100,
-          child: IconButton(
-            icon: Icon(icon, color: cyan, size: 28),
-            onPressed: () => msg(context, label),
-          ),
-        ),
-        const SizedBox(height: 5),
-        Text(label, style: const TextStyle(color: cyan)),
-      ],
-    );
-  }
+  State<MainShell> createState() => _MainShellState();
 }
 
-class GamesHome extends StatelessWidget {
-  const GamesHome({super.key});
-
-  static const games = [
-    ['🕵️', "Who's the Spy", 'Social deduction'],
-    ['🎱', 'Bingo', 'Lucky numbers'],
-    ['🎤', 'Voice Room', 'Chat & sing'],
-    ['🎨', 'Guess My Drawing', 'Draw & guess'],
-    ['🎲', 'OMC', 'Lucky game'],
-    ['🀄', 'Jackaroo', 'Play with friends'],
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xfff5f3fa),
-      body: SafeArea(
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(16),
-              child: Row(
-                children: [
-                  const CircleAvatar(
-                    backgroundColor: Color(0xffd9c7ff),
-                    child: Icon(Icons.person, color: Colors.deepPurple),
-                  ),
-                  const SizedBox(width: 12),
-                  const Text('PlayVibe',
-                      style: TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold)),
-                  const Spacer(),
-                  const Icon(Icons.monetization_on,
-                      color: Colors.amber),
-                  const Text(' 0 '),
-                  const Icon(Icons.add_circle,
-                      color: Colors.pink),
-                ],
-              ),
-            ),
-            const Padding(
-              padding: EdgeInsets.all(16),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  _Shortcut(Icons.emoji_events, 'Ranking'),
-                  _Shortcut(Icons.task_alt, 'Tasks'),
-                  _Shortcut(Icons.people, 'Friends'),
-                  _Shortcut(Icons.event, 'Events'),
-                ],
-              ),
-            ),
-            const Padding(
-              padding: EdgeInsets.all(16),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Text('Popular Games',
-                    style: TextStyle(
-                        fontSize: 21,
-                        fontWeight: FontWeight.bold)),
-              ),
-            ),
-            Expanded(
-              child: GridView.builder(
-                padding: const EdgeInsets.all(12),
-                itemCount: games.length,
-                gridDelegate:
-                    const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  childAspectRatio: 1.2,
-                  crossAxisSpacing: 12,
-                  mainAxisSpacing: 12,
-                ),
-                itemBuilder: (context, index) {
-                  final game = games[index];
-                  return Container(
-                    decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        colors: [
-                          Color(0xffe9d8ff),
-                          Color(0xffffe1ed)
-                        ],
-                      ),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(game[0],
-                            style: const TextStyle(fontSize: 42)),
-                        const SizedBox(height: 8),
-                        Text(game[1],
-                            style: const TextStyle(
-                                fontWeight: FontWeight.bold)),
-                        Text(game[2],
-                            style: const TextStyle(fontSize: 12)),
-                      ],
-                    ),
-                  );
-                },
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _Shortcut extends StatelessWidget {
-  final IconData icon;
-  final String label;
-
-  const _Shortcut(this.icon, this.label);
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        CircleAvatar(
-          backgroundColor: const Color(0xffe9dcff),
-          child: Icon(icon, color: Colors.deepPurple),
-        ),
-        const SizedBox(height: 5),
-        Text(label),
-      ],
-    );
-  }
-}
-
-class PlayVibeShell extends StatefulWidget {
-  const PlayVibeShell({super.key});
-
-  @override
-  State<PlayVibeShell> createState() => _PlayVibeShellState();
-}
-
-class _PlayVibeShellState extends State<PlayVibeShell> {
-  int selected = 0;
+class _MainShellState extends State<MainShell> {
+  int tab = 0;
 
   final pages = const [
-    GamesHome(),
-    VoiceHome(),
-    ChatHome(),
-    DiscoverHome(),
-    ProfileHome(),
+    GamesPage(),
+    RoomsPage(),
+    MomentsPage(),
+    FamilyPage(),
+    ProfilePage(),
   ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: pages[selected],
+      body: pages[tab],
       bottomNavigationBar: BottomNavigationBar(
-        currentIndex: selected,
+        currentIndex: tab,
         type: BottomNavigationBarType.fixed,
-        selectedItemColor: const Color(0xff8151dc),
+        selectedItemColor: purple,
         unselectedItemColor: Colors.grey,
-        onTap: (index) => setState(() => selected = index),
+        onTap: (i) => setState(() => tab = i),
         items: const [
           BottomNavigationBarItem(
-              icon: Icon(Icons.sports_esports), label: 'WePlay'),
+            icon: Icon(Icons.sports_esports),
+            label: 'WePlay',
+          ),
           BottomNavigationBarItem(
-              icon: Icon(Icons.mic), label: 'Voice Room'),
+            icon: Icon(Icons.mic),
+            label: 'Voice Room',
+          ),
           BottomNavigationBarItem(
-              icon: Icon(Icons.chat_bubble), label: 'Chats'),
+            icon: Icon(Icons.dynamic_feed),
+            label: 'Moments',
+          ),
           BottomNavigationBarItem(
-              icon: Icon(Icons.explore), label: 'Discover'),
+            icon: Icon(Icons.groups),
+            label: 'Family',
+          ),
           BottomNavigationBarItem(
-              icon: Icon(Icons.person), label: 'Me'),
+            icon: Icon(Icons.person),
+            label: 'Me',
+          ),
         ],
       ),
     );
   }
 }
 
-class VoiceHome extends StatelessWidget {
-  const VoiceHome({super.key});
+class GamesPage extends StatelessWidget {
+  const GamesPage({super.key});
 
   @override
-  Widget build(BuildContext context) => const Center(
-      child: Text('Voice Rooms', style: TextStyle(fontSize: 24)));
+  Widget build(BuildContext context) {
+    final games = [
+      ['🕵️', "Who's the Spy", 'Social deduction'],
+      ['🎱', 'Bingo', 'Lucky numbers'],
+      ['🎨', 'Guess My Drawing', 'Draw & guess'],
+      ['🎲', 'OMC', 'Lucky game'],
+      ['🀄', 'Jackaroo', 'Play together'],
+      ['🎤', 'Voice Party', 'Chat & sing'],
+    ];
+
+    return SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Row(
+            children: [
+              const CircleAvatar(
+                radius: 24,
+                backgroundColor: Color(0xFFE7D9FF),
+                child: Icon(Icons.person, color: purple),
+              ),
+              const SizedBox(width: 10),
+              const Text(
+                'PlayVibe',
+                style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
+              ),
+              const Spacer(),
+              const Icon(Icons.monetization_on, color: gold),
+              const Text(' 0 Gold'),
+              IconButton(
+                onPressed: () => openShop(context),
+                icon: const Icon(Icons.add_circle, color: pink),
+              ),
+            ],
+          ),
+          const SizedBox(height: 20),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: const [
+              Shortcut(Icons.emoji_events, 'Ranking'),
+              Shortcut(Icons.task_alt, 'Tasks'),
+              Shortcut(Icons.people, 'Friends'),
+              Shortcut(Icons.card_giftcard, 'Events'),
+            ],
+          ),
+          const SizedBox(height: 22),
+          const Text('Recently Played',
+              style: TextStyle(fontSize: 19, fontWeight: FontWeight.bold)),
+          const SizedBox(height: 12),
+          Container(
+            height: 90,
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                colors: [Color(0xFFB99AFF), Color(0xFFFFA6CF)],
+              ),
+              borderRadius: BorderRadius.circular(18),
+            ),
+            child: const Center(
+              child: Text('🎮  Play with your friends',
+                  style: TextStyle(fontSize: 20, color: Colors.white)),
+            ),
+          ),
+          const SizedBox(height: 22),
+          const Text('Popular Games',
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+          const SizedBox(height: 12),
+          GridView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: games.length,
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              childAspectRatio: 1.22,
+              crossAxisSpacing: 12,
+              mainAxisSpacing: 12,
+            ),
+            itemBuilder: (context, i) {
+              final g = games[i];
+              return InkWell(
+                onTap: () => showMessage(context, '${g[1]} selected'),
+                borderRadius: BorderRadius.circular(20),
+                child: Container(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: i.isEven
+                          ? const [Color(0xFFE6D8FF), Color(0xFFF8DDF0)]
+                          : const [Color(0xFFFFE3C9), Color(0xFFFFD5E4)],
+                    ),
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(g[0], style: const TextStyle(fontSize: 42)),
+                      const SizedBox(height: 8),
+                      Text(g[1],
+                          style: const TextStyle(
+                              fontWeight: FontWeight.bold, fontSize: 15)),
+                      Text(g[2], style: const TextStyle(fontSize: 11)),
+                    ],
+                  ),
+                ),
+              );
+            },
+          ),
+        ],
+      ),
+    );
+  }
 }
 
-class ChatHome extends StatelessWidget {
-  const ChatHome({super.key});
+class Shortcut extends StatelessWidget {
+  final IconData icon;
+  final String title;
+
+  const Shortcut(this.icon, this.title, {super.key});
 
   @override
-  Widget build(BuildContext context) =>
-      const Center(child: Text('Chats'));
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        CircleAvatar(
+          backgroundColor: const Color(0xFFE9DFFF),
+          child: Icon(icon, color: purple),
+        ),
+        const SizedBox(height: 6),
+        Text(title, style: const TextStyle(fontSize: 12)),
+      ],
+    );
+  }
 }
 
-class DiscoverHome extends StatelessWidget {
-  const DiscoverHome({super.key});
+class RoomsPage extends StatelessWidget {
+  const RoomsPage({super.key});
 
   @override
-  Widget build(BuildContext context) =>
-      const Center(child: Text('Discover Moments'));
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: navy,
+      appBar: AppBar(
+        backgroundColor: navy,
+        foregroundColor: Colors.white,
+        title: const Text('Voice Rooms'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.add_circle, color: gold),
+            onPressed: () => showMessage(context, 'Room creation setup'),
+          ),
+        ],
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(14),
+        children: [
+          Container(
+            padding: const EdgeInsets.all(18),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                colors: [Color(0xFF6034A9), Color(0xFF251A4C)],
+              ),
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: const Column(
+              children: [
+                Text('✨  VIP VOICE PARTY  ✨',
+                    style: TextStyle(color: gold, fontSize: 18)),
+                SizedBox(height: 12),
+                Text('Sing • Chat • Make Friends',
+                    style: TextStyle(color: Colors.white)),
+              ],
+            ),
+          ),
+          const SizedBox(height: 18),
+          roomCard(context, '🌸', 'Sweet Friends Room', 'ID: 100128',
+              '8 people online'),
+          roomCard(context, '🎵', 'Music & Chill', 'ID: 100246',
+              '12 people online'),
+          roomCard(context, '💜', 'BFF Auction Room', 'ID: 100352',
+              '5 people online'),
+        ],
+      ),
+    );
+  }
+
+  Widget roomCard(BuildContext context, String emoji, String title,
+      String id, String online) {
+    return Card(
+      color: const Color(0xFF30264C),
+      margin: const EdgeInsets.only(bottom: 14),
+      child: ListTile(
+        leading: CircleAvatar(
+          backgroundColor: purple,
+          child: Text(emoji, style: const TextStyle(fontSize: 22)),
+        ),
+        title: Text(title, style: const TextStyle(color: Colors.white)),
+        subtitle: Text('$id • $online',
+            style: const TextStyle(color: Colors.white70)),
+        trailing: const Icon(Icons.arrow_forward_ios,
+            color: gold, size: 16),
+        onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const RoomScreen()),
+        ),
+      ),
+    );
+  }
 }
 
-class ProfileHome extends StatelessWidget {
-  const ProfileHome({super.key});
+class RoomScreen extends StatelessWidget {
+  const RoomScreen({super.key});
 
   @override
-  Widget build(BuildContext context) =>
-      const Center(child: Text('My Profile'));
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: navy,
+      appBar: AppBar(
+        backgroundColor: navy,
+        foregroundColor: Colors.white,
+        title: const Text('Voice Room 100128'),
+        actions: const [
+          Icon(Icons.favorite, color: pink),
+          SizedBox(width: 16),
+        ],
+      ),
+      body: Column(
+        children: [
+          const Padding(
+            padding: EdgeInsets.all(12),
+            child: Text('💜  Sweet Friends • 12 online',
+                style: TextStyle(color: Colors.white)),
+          ),
+          Expanded(
+            child: GridView.builder(
+              padding: const EdgeInsets.all(16),
+              itemCount: 8,
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 4,
+                mainAxisSpacing: 20,
+                crossAxisSpacing: 12,
+              ),
+              itemBuilder: (context, i) => Column(
+                children: [
+                  Container(
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(color: gold, width: 2),
+                    ),
+                    child: CircleAvatar(
+                      radius: 31,
+                      backgroundColor: const Color(0xFF49376C),
+                      child: i == 0
+                          ? const Icon(Icons.person, color: Colors.white)
+                          : const Icon(Icons.add, color: gold),
+                    ),
+                  ),
+                  const SizedBox(height: 5),
+                  Text(i == 0 ? 'Host' : 'Seat ${i + 1}',
+                      style: const TextStyle(color: Colors.white, fontSize: 11)),
+                ],
+              ),
+            ),
+          ),
+          Container(
+            padding: const EdgeInsets.all(12),
+            color: const Color(0xFF251D3D),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                roomButton(context, Icons.mic, 'Mic'),
+                roomButton(context, Icons.chat, 'Chat'),
+                roomButton(context, Icons.card_giftcard, 'Gift'),
+                roomButton(context, Icons.gavel, 'Auction'),
+                roomButton(context, Icons.more_horiz, 'More'),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget roomButton(BuildContext context, IconData icon, String text) {
+    return InkWell(
+      onTap: () {
+        if (text == 'Gift') {
+          showGiftPanel(context);
+        } else {
+          showMessage(context, '$text setup');
+        }
+      },
+      child: Column(
+        children: [
+          Icon(icon, color: gold),
+          Text(text, style: const TextStyle(color: Colors.white, fontSize: 11)),
+        ],
+      ),
+    );
+  }
+}
+
+class MomentsPage extends StatelessWidget {
+  const MomentsPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Row(
+            children: [
+              const Text('Moments',
+                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+              const Spacer(),
+              IconButton(
+                onPressed: () => showMessage(context, 'Create post setup'),
+                icon: const Icon(Icons.add_circle, color: pink),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          const Text('Discover • Following • Nearby'),
+          momentCard('🌷', 'Luna', 'Enjoying the day ✨'),
+          momentCard('🎀', 'Mia', 'New friends, new memories 💕'),
+          momentCard('🌈', 'Star', 'Keep smiling!'),
+        ],
+      ),
+    );
+  }
+
+  Widget momentCard(String emoji, String name, String post) {
+    return Card(
+      margin: const EdgeInsets.only(top: 16),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                CircleAvatar(child: Text(emoji)),
+                const SizedBox(width: 10),
+                Text(name, style: const TextStyle(fontWeight: FontWeight.bold)),
+              ],
+            ),
+            const SizedBox(height: 16),
+            Text(post, style: const TextStyle(fontSize: 16)),
+            const SizedBox(height: 16),
+            const Row(
+              children: [
+                Icon(Icons.favorite_border, color: pink),
+                SizedBox(width: 6),
+                Text('Like'),
+                SizedBox(width: 25),
+                Icon(Icons.chat_bubble_outline),
+                SizedBox(width: 6),
+                Text('Comment'),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class FamilyPage extends StatelessWidget {
+  const FamilyPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          const Text('Family',
+              style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold)),
+          const SizedBox(height: 18),
+          Container(
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                colors: [Color(0xFF9D70EE), Color(0xFF52329B)],
+              ),
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: const Column(
+              children: [
+                Text('👑', style: TextStyle(fontSize: 42)),
+                Text('PlayVibe Family',
+                    style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 22,
+                        fontWeight: FontWeight.bold)),
+                Text('Family ID: 100001',
+                    style: TextStyle(color: Colors.white70)),
+              ],
+            ),
+          ),
+          const SizedBox(height: 18),
+          familyTile(context, Icons.account_balance_wallet, 'Family Fund'),
+          familyTile(context, Icons.task_alt, 'Family Tasks'),
+          familyTile(context, Icons.people, 'Members'),
+          familyTile(context, Icons.emoji_events, 'Family Ranking'),
+          familyTile(context, Icons.casino, 'Family Gacha'),
+          familyTile(context, Icons.campaign, 'Announcement'),
+          const SizedBox(height: 12),
+          FilledButton(
+            onPressed: () => showMessage(context, 'Family creation setup'),
+            child: const Text('Create Family • 1,430 Coins'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget familyTile(BuildContext context, IconData icon, String title) {
+    return Card(
+      child: ListTile(
+        leading: Icon(icon, color: purple),
+        title: Text(title),
+        trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+        onTap: () => showMessage(context, '$title setup'),
+      ),
+    );
+  }
+}
+
+class ProfilePage extends StatelessWidget {
+  const ProfilePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          const Align(
+            alignment: Alignment.centerRight,
+            child: Icon(Icons.settings, color: purple),
+          ),
+          const SizedBox(height: 15),
+          const Center(
+            child: CircleAvatar(
+              radius: 48,
+              backgroundColor: Color(0xFFE1D0FF),
+              child: Icon(Icons.person, size: 55, color: purple),
+            ),
+          ),
+          const SizedBox(height: 12),
+          const Center(
+            child: Text('PlayVibe User',
+                style: TextStyle(fontSize: 23, fontWeight: FontWeight.bold)),
+          ),
+          const Center(child: Text('ID: 10000001  •  Level 1')),
+          const SizedBox(height: 20),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: const [
+              ProfileStat('0', 'Following'),
+              ProfileStat('0', 'Followers'),
+              ProfileStat('0', 'Moments'),
+            ],
+          ),
+          const SizedBox(height: 24),
+          profileTile(context, Icons.card_giftcard, 'Gift Wall'),
+          profileTile(context, Icons.favorite, 'BFF & Relationships'),
+          profileTile(context, Icons.shield, 'Guard'),
+          profileTile(context, Icons.workspace_premium, 'VIP'),
+          profileTile(context, Icons.monetization_on, 'Gold Shop'),
+          profileTile(context, Icons.history, 'Statistics'),
+          profileTile(context, Icons.edit, 'Edit Profile'),
+        ],
+      ),
+    );
+  }
+
+  Widget profileTile(BuildContext context, IconData icon, String title) {
+    return Card(
+      child: ListTile(
+        leading: Icon(icon, color: purple),
+        title: Text(title),
+        trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+        onTap: () {
+          if (title == 'Gold Shop') {
+            openShop(context);
+          } else {
+            showMessage(context, '$title setup');
+          }
+        },
+      ),
+    );
+  }
+}
+
+class ProfileStat extends StatelessWidget {
+  final String count;
+  final String title;
+
+  const ProfileStat(this.count, this.title, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Text(count, style: const TextStyle(fontWeight: FontWeight.bold)),
+        Text(title, style: const TextStyle(color: Colors.grey)),
+      ],
+    );
+  }
+}
+
+void openShop(BuildContext context) {
+  Navigator.push(
+    context,
+    MaterialPageRoute(builder: (_) => const GoldShop()),
+  );
+}
+
+class GoldShop extends StatelessWidget {
+  const GoldShop({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final packages = [
+      ['300 Gold', '₹49'],
+      ['600 Gold', '₹99'],
+      ['1,800 Gold', '₹299'],
+      ['3,000 Gold', '₹499'],
+      ['10,000 Gold', '₹1,299'],
+      ['50,000 Gold', '₹5,999'],
+    ];
+
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+        title: const Text('Gold Shop'),
+        backgroundColor: Colors.white,
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Container(
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                colors: [Color(0xFFFFD36D), Color(0xFFFFA849)],
+              ),
+              borderRadius: BorderRadius.circular(18),
+            ),
+            child: const Column(
+              children: [
+                Text('✨ WEEKLY & MONTHLY CARD ✨',
+                    style: TextStyle(fontWeight: FontWeight.bold)),
+                SizedBox(height: 12),
+                Text('Exclusive rewards and Gold bonuses'),
+              ],
+            ),
+          ),
+          const SizedBox(height: 22),
+          const Text('Recharge Gold',
+              style: TextStyle(fontSize: 21, fontWeight: FontWeight.bold)),
+          const SizedBox(height: 12),
+          GridView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: packages.length,
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              childAspectRatio: 1.35,
+              crossAxisSpacing: 12,
+              mainAxisSpacing: 12,
+            ),
+            itemBuilder: (context, i) {
+              return InkWell(
+                onTap: () => showMessage(
+                    context, 'Payment integration required for ${packages[i][0]}'),
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFFFF5E3),
+                    border: Border.all(color: gold),
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Icon(Icons.monetization_on,
+                          color: gold, size: 35),
+                      Text(packages[i][0],
+                          style: const TextStyle(
+                              fontSize: 17, fontWeight: FontWeight.bold)),
+                      const SizedBox(height: 8),
+                      Text(packages[i][1],
+                          style: const TextStyle(
+                              color: purple, fontWeight: FontWeight.bold)),
+                    ],
+                  ),
+                ),
+              );
+            },
+          ),
+          const SizedBox(height: 18),
+          const Text('50,000 Gold package includes Gift Broadcast promotion.'),
+          const SizedBox(height: 12),
+          const Text(
+            'Recharge confirmation • Customer service • Spend responsibly',
+            style: TextStyle(color: Colors.grey, fontSize: 12),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+void showGiftPanel(BuildContext context) {
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: Colors.transparent,
+    builder: (_) => const GiftPanel(),
+  );
+}
+
+class GiftPanel extends StatefulWidget {
+  const GiftPanel({super.key});
+
+  @override
+  State<GiftPanel> createState() => _GiftPanelState();
+}
+
+class _GiftPanelState extends State<GiftPanel> {
+  int category = 0;
+  int quantity = 1;
+  int selected = 0;
+
+  final tabs = ['Package', 'Gift', 'Special', 'VIP'];
+
+  final gifts = [
+    ['🌹', 'Rose', '10'],
+    ['💖', 'Love', '100'],
+    ['🎂', 'Cake', '300'],
+    ['🧸', 'Teddy', '500'],
+    ['💎', 'Diamond', '1000'],
+    ['👑', 'Crown', '2000'],
+    ['🚀', 'Rocket', '5000'],
+    ['🏰', 'Castle', '10000'],
+    ['🦋', 'Butterfly', '50'],
+    ['🎁', 'Mystery Box', '200'],
+    ['🌈', 'Rainbow', '800'],
+    ['✨', 'Magic', '1500'],
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: MediaQuery.of(context).size.height * .72,
+      decoration: const BoxDecoration(
+        color: Color(0xFF17152B),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      child: Column(
+        children: [
+          const SizedBox(height: 12),
+          Container(
+            width: 40,
+            height: 4,
+            decoration: BoxDecoration(
+                color: Colors.white30, borderRadius: BorderRadius.circular(5)),
+          ),
+          const Padding(
+            padding: EdgeInsets.all(16),
+            child: Row(
+              children: [
+                CircleAvatar(
+                  backgroundColor: purple,
+                  child: Icon(Icons.person, color: Colors.white),
+                ),
+                SizedBox(width: 10),
+                Text('Send Gift to Friend',
+                    style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold)),
+                Spacer(),
+                Icon(Icons.close, color: Colors.white70),
+              ],
+            ),
+          ),
+          Row(
+            children: List.generate(tabs.length, (i) {
+              return Expanded(
+                child: InkWell(
+                  onTap: () => setState(() => category = i),
+                  child: Container(
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: category == i ? purple : Colors.transparent,
+                    ),
+                    child: Center(
+                      child: Text(tabs[i],
+                          style: const TextStyle(color: Colors.white)),
+                    ),
+                  ),
+                ),
+              );
+            }),
+          ),
+          Expanded(
+            child: GridView.builder(
+              padding: const EdgeInsets.all(12),
+              itemCount: gifts.length,
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 4,
+                childAspectRatio: .82,
+                crossAxisSpacing: 8,
+                mainAxisSpacing: 8,
+              ),
+              itemBuilder: (context, i) {
+                final gift = gifts[(i + category * 3) % gifts.length];
+                return InkWell(
+                  onTap: () => setState(() => selected = i),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: selected == i
+                          ? const Color(0xFF4B356E)
+                          : const Color(0xFF25213B),
+                      border: Border.all(
+                        color: selected == i ? pink : Colors.white10,
+                      ),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(gift[0], style: const TextStyle(fontSize: 32)),
+                        Text(gift[1],
+                            style: const TextStyle(
+                                color: Colors.white, fontSize: 11)),
+                        const SizedBox(height: 4),
+                        Text('🪙 ${gift[2]}',
+                            style: const TextStyle(
+                                color: gold, fontSize: 10)),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(14),
+            child: Row(
+              children: [
+                const Icon(Icons.monetization_on, color: gold),
+                const Text(' 0 Gold',
+                    style: TextStyle(color: Colors.white)),
+                TextButton(
+                  onPressed: () => openShop(context),
+                  child: const Text('+ Recharge',
+                      style: TextStyle(color: pink)),
+                ),
+                const Spacer(),
+                IconButton(
+                  onPressed: () => setState(
+                      () => quantity = quantity > 1 ? quantity - 1 : 1),
+                  icon: const Icon(Icons.remove_circle, color: pink),
+                ),
+                Text('$quantity',
+                    style: const TextStyle(color: Colors.white)),
+                IconButton(
+                  onPressed: () => setState(() => quantity++),
+                  icon: const Icon(Icons.add_circle, color: pink),
+                ),
+                FilledButton(
+                  style: FilledButton.styleFrom(backgroundColor: pink),
+                  onPressed: () =>
+                      showMessage(context, 'Gift sending backend required'),
+                  child: const Text('Send'),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+void showMessage(BuildContext context, String message) {
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(content: Text(message)),
+  );
 }
