@@ -109,22 +109,206 @@ class RoomsPage extends StatelessWidget {
   ]);
 }
 
+
 class GamesPage extends StatelessWidget {
   const GamesPage({super.key});
+
   @override
-  Widget build(BuildContext context) => ListView(padding: const EdgeInsets.all(18), children: [
-    const SectionTitle('Party games'),
-    const Text('Game tiles are UI placeholders. Multiplayer logic comes in the next stage.'),
-    const SizedBox(height: 18),
-    const Wrap(spacing: 12, runSpacing: 12, children: [
-      GameTile(icon: Icons.casino, title: 'Ludo'),
-      GameTile(icon: Icons.quiz, title: 'Quiz'),
-      GameTile(icon: Icons.draw, title: 'Draw & Guess'),
-      GameTile(icon: Icons.groups, title: 'Werewolf'),
-    ]),
-  ]);
+  Widget build(BuildContext context) => ListView(
+    padding: const EdgeInsets.all(18),
+    children: [
+      const SectionTitle('Party games'),
+      const Text('Play games with friends in PlayVibe'),
+      const SizedBox(height: 18),
+      Card(
+        child: ListTile(
+          leading: const CircleAvatar(
+            backgroundColor: Color(0xFF673AB7),
+            child: Icon(Icons.style, color: Colors.white),
+          ),
+          title: const Text('Oh My Card (OMC)',
+              style: TextStyle(fontWeight: FontWeight.bold)),
+          subtitle: const Text('Classic Junior • Medium • Senior'),
+          trailing: const Icon(Icons.play_arrow),
+          onTap: () => Navigator.push(context,
+            MaterialPageRoute(builder: (_) => const OMCModePage())),
+        ),
+      ),
+      const SizedBox(height: 18),
+      const Wrap(spacing: 12, runSpacing: 12, children: [
+        GameTile(icon: Icons.casino, title: 'Ludo'),
+        GameTile(icon: Icons.quiz, title: 'Quiz'),
+        GameTile(icon: Icons.draw, title: 'Draw & Guess'),
+        GameTile(icon: Icons.groups, title: 'Werewolf'),
+      ]),
+    ],
+  );
 }
 
+class OMCModePage extends StatelessWidget {
+  const OMCModePage({super.key});
+
+  void openGame(BuildContext context, String mode, int entry) {
+    Navigator.push(context, MaterialPageRoute(
+      builder: (_) => OMCGamePage(mode: mode, entry: entry),
+    ));
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('Oh My Card')),
+    body: ListView(
+      padding: const EdgeInsets.all(18),
+      children: [
+        const Text('Choose Classic Mode',
+          style: TextStyle(fontSize: 23, fontWeight: FontWeight.bold)),
+        const SizedBox(height: 18),
+        _mode(context, 'Classic Junior', 'Free entry', 0),
+        _mode(context, 'Classic Medium', '10 Coins entry', 10),
+        _mode(context, 'Classic Senior', '100 Coins entry', 100),
+        const SizedBox(height: 12),
+        const Text('4 Players • Fun card game',
+          textAlign: TextAlign.center),
+        const SizedBox(height: 8),
+        const Text('Demo game: online multiplayer and coin settlement are not connected yet.',
+          textAlign: TextAlign.center,
+          style: TextStyle(color: Colors.deepOrange)),
+      ],
+    ),
+  );
+
+  Widget _mode(BuildContext context, String name, String fee, int entry) =>
+    Card(
+      child: ListTile(
+        leading: const CircleAvatar(
+          backgroundColor: Color(0xFFE9DFFF),
+          child: Icon(Icons.style, color: Colors.deepPurple),
+        ),
+        title: Text(name, style: const TextStyle(fontWeight: FontWeight.bold)),
+        subtitle: Text(fee),
+        trailing: const FilledButton(
+          onPressed: null,
+          child: Text('Select'),
+        ),
+        onTap: () => openGame(context, name, entry),
+      ),
+    );
+}
+
+class OMCGamePage extends StatefulWidget {
+  final String mode;
+  final int entry;
+  const OMCGamePage({super.key, required this.mode, required this.entry});
+
+  @override
+  State<OMCGamePage> createState() => _OMCGamePageState();
+}
+
+class _OMCGamePageState extends State<OMCGamePage> {
+  final List<String> cards = [
+    '🔴 3', '🔵 5', '🟢 7', '🟡 2',
+    '🔴 8', '🔵 1', '🟢 4'
+  ];
+  String discard = '🔴 6';
+  int opponentCards = 7;
+
+  void drawCard() {
+    setState(() {
+      cards.add('🟡 ${cards.length + 1}');
+    });
+  }
+
+  void playCard(String card) {
+    setState(() {
+      discard = card;
+      cards.remove(card);
+      opponentCards = opponentCards > 1 ? opponentCards - 1 : 7;
+    });
+    if (cards.isEmpty) {
+      showDialog(context: context, builder: (_) => AlertDialog(
+        title: const Text('You won!'),
+        content: Text('Demo win. Entry: ${widget.entry} Coins. '
+            'Winning cap depends on your balance before entry.'),
+        actions: [
+          TextButton(onPressed: () {
+            Navigator.pop(context);
+            Navigator.pop(context);
+          }, child: const Text('Close')),
+        ],
+      ));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: Text(widget.mode)),
+    body: Column(
+      children: [
+        const SizedBox(height: 12),
+        const Text('Player 2  •  7 Cards'),
+        const CircleAvatar(child: Icon(Icons.person)),
+        const Spacer(),
+        Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
+          Column(children: const [
+            CircleAvatar(child: Icon(Icons.person)),
+            Text('Player 3'),
+            Text('7 Cards'),
+          ]),
+          Container(
+            padding: const EdgeInsets.all(24),
+            decoration: BoxDecoration(
+              color: Colors.deepPurple.shade100,
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: Column(children: [
+              const Text('Discard'),
+              Text(discard, style: const TextStyle(fontSize: 35)),
+            ]),
+          ),
+          Column(children: const [
+            CircleAvatar(child: Icon(Icons.person)),
+            Text('Player 4'),
+            Text('7 Cards'),
+          ]),
+        ]),
+        const Spacer(),
+        Text('Your Cards (${cards.length})',
+          style: const TextStyle(fontWeight: FontWeight.bold)),
+        SizedBox(
+          height: 90,
+          child: ListView(
+            scrollDirection: Axis.horizontal,
+            children: cards.toList().map((card) => Padding(
+              padding: const EdgeInsets.all(5),
+              child: FilledButton(
+                onPressed: () => playCard(card),
+                child: Text(card, style: const TextStyle(fontSize: 19)),
+              ),
+            )).toList(),
+          ),
+        ),
+        Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
+          FilledButton.tonal(
+            onPressed: drawCard,
+            child: const Text('Draw Card'),
+          ),
+          FilledButton(
+            onPressed: cards.isNotEmpty ? () => playCard(cards.first) : null,
+            child: const Text('Play Card'),
+          ),
+          IconButton(
+            onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('UNO!')),
+            ),
+            icon: const Icon(Icons.campaign),
+            tooltip: 'UNO',
+          ),
+        ]),
+        const SizedBox(height: 20),
+      ],
+    ),
+  );
+}
 
 class WalletPage extends StatelessWidget {
   const WalletPage({super.key});
