@@ -18,6 +18,10 @@ jobs:
         with:
           channel: stable
 
+      - name: Generate Android project files
+        working-directory: flutter_app
+        run: flutter create --platforms=android .
+
       - name: Get dependencies
         working-directory: flutter_app
         run: flutter pub get
