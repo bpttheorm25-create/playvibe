@@ -1,333 +1,339 @@
 import 'package:flutter/material.dart';
 
-const purple = Color(0xFF7655E8);
-const pink = Color(0xFFFF6EAA);
-const bg = Color(0xFFF7F5FC);
-
 void main() => runApp(const PlayVibeApp());
+
+const cyan = Color(0xFF00C9E8);
+const navy = Color(0xFF171936);
 
 class PlayVibeApp extends StatelessWidget {
   const PlayVibeApp({super.key});
 
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    title: 'PlayVibe',
-    debugShowCheckedModeBanner: false,
-    theme: ThemeData(
-      useMaterial3: true,
-      scaffoldBackgroundColor: bg,
-      colorScheme: ColorScheme.fromSeed(seedColor: purple),
-    ),
-    home: const MainShell(),
-  );
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'PlayVibe',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        scaffoldBackgroundColor: Colors.white,
+        colorScheme: ColorScheme.fromSeed(seedColor: cyan),
+      ),
+      home: const PlayVibeShell(),
+    );
+  }
 }
 
-class MainShell extends StatefulWidget {
-  const MainShell({super.key});
+class LoginPage extends StatelessWidget {
+  const LoginPage({super.key});
+
+  void msg(BuildContext context, String text) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('$text login setup pending')),
+    );
+  }
+
   @override
-  State<MainShell> createState() => _MainShellState();
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: Column(
+          children: [
+            Align(
+              alignment: Alignment.topRight,
+              child: TextButton(
+                onPressed: () => msg(context, 'Help'),
+                child: const Text('Help'),
+              ),
+            ),
+            const Spacer(),
+            Container(
+              width: 120,
+              height: 120,
+              decoration: BoxDecoration(
+                color: cyan,
+                borderRadius: BorderRadius.circular(30),
+              ),
+              child: const Icon(Icons.face, size: 85, color: Colors.white),
+            ),
+            const SizedBox(height: 20),
+            const Text(
+              'PlayVibe',
+              style: TextStyle(fontSize: 40, fontWeight: FontWeight.bold),
+            ),
+            const Text('Party Game & Voice Chat'),
+            const Spacer(flex: 2),
+            loginButton(context, 'Sign in with Google',
+                Icons.g_mobiledata, Colors.red),
+            loginButton(context, 'Sign in with Facebook',
+                Icons.facebook, Colors.blue),
+            const SizedBox(height: 25),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                loginIcon(context, Icons.history, 'Last Sign'),
+                const SizedBox(width: 45),
+                loginIcon(context, Icons.close, 'X'),
+              ],
+            ),
+            const Spacer(),
+            const Padding(
+              padding: EdgeInsets.all(20),
+              child: Text(
+                'Login means you agree to Terms of Service '
+                'and Privacy Policy',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: Colors.grey),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget loginButton(
+      BuildContext context, String text, IconData icon, Color color) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 8),
+      child: OutlinedButton(
+        onPressed: () => msg(context, text),
+        style: OutlinedButton.styleFrom(
+          minimumSize: const Size(double.infinity, 62),
+          shape: const StadiumBorder(),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(icon, color: color, size: 32),
+            const SizedBox(width: 15),
+            Text(text, style: const TextStyle(color: Colors.black)),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget loginIcon(BuildContext context, IconData icon, String label) {
+    return Column(
+      children: [
+        CircleAvatar(
+          radius: 32,
+          backgroundColor: Colors.grey.shade100,
+          child: IconButton(
+            icon: Icon(icon, color: cyan, size: 28),
+            onPressed: () => msg(context, label),
+          ),
+        ),
+        const SizedBox(height: 5),
+        Text(label, style: const TextStyle(color: cyan)),
+      ],
+    );
+  }
 }
 
-class _MainShellState extends State<MainShell> {
-  int tab = 0;
-  final pages = const [
-    HomePage(), RoomsPage(), GamesPage(), FamilyPage(), ProfilePage()
+class GamesHome extends StatelessWidget {
+  const GamesHome({super.key});
+
+  static const games = [
+    ['🕵️', "Who's the Spy", 'Social deduction'],
+    ['🎱', 'Bingo', 'Lucky numbers'],
+    ['🎤', 'Voice Room', 'Chat & sing'],
+    ['🎨', 'Guess My Drawing', 'Draw & guess'],
+    ['🎲', 'OMC', 'Lucky game'],
+    ['🀄', 'Jackaroo', 'Play with friends'],
   ];
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    body: SafeArea(child: pages[tab]),
-    bottomNavigationBar: NavigationBar(
-      backgroundColor: Colors.white,
-      indicatorColor: const Color(0xFFEAE3FF),
-      selectedIndex: tab,
-      onDestinationSelected: (v) => setState(() => tab = v),
-      destinations: const [
-        NavigationDestination(icon: Icon(Icons.home_outlined), label: 'Home'),
-        NavigationDestination(icon: Icon(Icons.mic_none), label: 'Rooms'),
-        NavigationDestination(icon: Icon(Icons.sports_esports), label: 'Games'),
-        NavigationDestination(icon: Icon(Icons.groups_outlined), label: 'Family'),
-        NavigationDestination(icon: Icon(Icons.person_outline), label: 'Me'),
-      ],
-    ),
-  );
-}
-
-class HomePage extends StatelessWidget {
-  const HomePage({super.key});
-
-  @override
-  Widget build(BuildContext context) => ListView(
-    padding: const EdgeInsets.all(16),
-    children: [
-      Row(children: [
-        const CircleAvatar(
-          backgroundColor: purple,
-          child: Icon(Icons.person, color: Colors.white),
-        ),
-        const SizedBox(width: 10),
-        const Column(crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('Welcome to PlayVibe',
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
-            Text('Meet friends • Play • Have fun'),
-          ]),
-        const Spacer(),
-        const Icon(Icons.mail_outline),
-      ]),
-      const SizedBox(height: 20),
-      Container(
-        padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(
-          gradient: const LinearGradient(colors: [purple, pink]),
-          borderRadius: BorderRadius.circular(22),
-        ),
-        child: const Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('PLAYVIBE PARTY',
-              style: TextStyle(color: Colors.white70)),
-            SizedBox(height: 8),
-            Text('Your fun starts here!',
-              style: TextStyle(color: Colors.white,
-                fontSize: 25, fontWeight: FontWeight.bold)),
-            SizedBox(height: 8),
-            Text('Join voice rooms and play with friends',
-              style: TextStyle(color: Colors.white)),
-          ],
-        ),
-      ),
-      const SizedBox(height: 24),
-      const Text('Quick Access',
-        style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-      const SizedBox(height: 12),
-      Row(children: [
-        _quick(Icons.mic, 'Voice Rooms', purple),
-        _quick(Icons.sports_esports, 'Games', pink),
-        _quick(Icons.wallet, 'Wallet', Colors.orange),
-      ]),
-      const SizedBox(height: 24),
-      const Text('Popular Voice Rooms',
-        style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-      const SizedBox(height: 12),
-      _room('🎤 Friendship Lounge', '24 people online'),
-      _room('💕 Love & Music', '18 people online'),
-      _room('🎮 Gaming Party', '12 people online'),
-      _room('🌟 India Chill Zone', '32 people online'),
-    ],
-  );
-
-  Widget _quick(IconData icon, String label, Color color) =>
-    Expanded(child: Container(
-      margin: const EdgeInsets.only(right: 8),
-      padding: const EdgeInsets.symmetric(vertical: 18),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Column(children: [
-        Icon(icon, color: color, size: 30),
-        const SizedBox(height: 8),
-        Text(label, style: const TextStyle(fontSize: 11)),
-      ]),
-    ));
-
-  Widget _room(String name, String users) => Card(
-    color: Colors.white,
-    child: ListTile(
-      leading: const CircleAvatar(
-        backgroundColor: Color(0xFFEAE3FF),
-        child: Icon(Icons.mic, color: purple),
-      ),
-      title: Text(name, style: const TextStyle(fontWeight: FontWeight.bold)),
-      subtitle: Text(users),
-      trailing: const Icon(Icons.arrow_forward_ios, size: 16),
-    ),
-  );
-}
-
-class RoomsPage extends StatelessWidget {
-  const RoomsPage({super.key});
-
-  @override
-  Widget build(BuildContext context) => ListView(
-    padding: const EdgeInsets.all(16),
-    children: [
-      const Text('Voice Rooms',
-        style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold)),
-      const SizedBox(height: 16),
-      _roomCard('🎤 Music & Friendship', '28 people', purple),
-      _roomCard('💕 Love Chat', '16 people', pink),
-      _roomCard('🎮 Gaming Lounge', '12 people', Colors.blue),
-      _roomCard('🌟 India Party', '35 people', Colors.orange),
-      _roomCard('🌙 Night Owls', '9 people', Colors.teal),
-    ],
-  );
-
-  Widget _roomCard(String name, String count, Color color) => Card(
-    color: Colors.white,
-    child: ListTile(
-      leading: CircleAvatar(
-        backgroundColor: color.withOpacity(0.15),
-        child: Icon(Icons.mic, color: color),
-      ),
-      title: Text(name),
-      subtitle: Text('$count online'),
-      trailing: const Icon(Icons.arrow_forward_ios, size: 16),
-    ),
-  );
-}
-
-class GamesPage extends StatelessWidget {
-  const GamesPage({super.key});
-
-  @override
-  Widget build(BuildContext context) => ListView(
-    padding: const EdgeInsets.all(16),
-    children: [
-      const Text('Games',
-        style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold)),
-      const SizedBox(height: 18),
-      Container(
-        padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(
-          gradient: const LinearGradient(colors: [purple, pink]),
-          borderRadius: BorderRadius.circular(20),
-        ),
-        child: const Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('OMC CARD GAME',
-              style: TextStyle(color: Colors.white70)),
-            SizedBox(height: 8),
-            Text('Play with friends!',
-              style: TextStyle(color: Colors.white,
-                fontSize: 24, fontWeight: FontWeight.bold)),
-            Text('Choose your entry and join the fun',
-              style: TextStyle(color: Colors.white)),
-          ],
-        ),
-      ),
-      const SizedBox(height: 20),
-      _game('🃏', 'OMC Card Game', 'Play and compete'),
-      _game('🎲', 'Ludo Party', 'Play with your friends'),
-      _game('🎯', 'Lucky Challenge', 'Test your luck'),
-      _game('🎮', 'Mini Games', 'More fun together'),
-    ],
-  );
-
-  Widget _game(String emoji, String name, String subtitle) => Card(
-    color: Colors.white,
-    child: ListTile(
-      leading: CircleAvatar(
-        backgroundColor: const Color(0xFFEAE3FF),
-        child: Text(emoji, style: const TextStyle(fontSize: 23)),
-      ),
-      title: Text(name, style: const TextStyle(fontWeight: FontWeight.bold)),
-      subtitle: Text(subtitle),
-      trailing: const Icon(Icons.play_circle_fill, color: purple, size: 30),
-    ),
-  );
-}
-
-class FamilyPage extends StatelessWidget {
-  const FamilyPage({super.key});
-
-  @override
-  Widget build(BuildContext context) => ListView(
-    padding: const EdgeInsets.all(16),
-    children: [
-      const Text('My Family',
-        style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold)),
-      const SizedBox(height: 20),
-      Container(
-        padding: const EdgeInsets.all(22),
-        decoration: BoxDecoration(
-          gradient: const LinearGradient(colors: [purple, pink]),
-          borderRadius: BorderRadius.circular(20),
-        ),
-        child: const Column(
-          children: [
-            Icon(Icons.groups, color: Colors.white, size: 50),
-            Text('PlayVibe Family',
-              style: TextStyle(color: Colors.white,
-                fontSize: 23, fontWeight: FontWeight.bold)),
-            Text('Together we are stronger!',
-              style: TextStyle(color: Colors.white)),
-          ],
-        ),
-      ),
-      const SizedBox(height: 20),
-      _item(Icons.people, 'Family Members', 'Meet your family'),
-      _item(Icons.card_giftcard, 'Family Gifts', 'Send gifts to members'),
-      _item(Icons.star, 'Family Level', 'Level and rewards'),
-      _item(Icons.task_alt, 'Daily Tasks', 'Earn rewards'),
-    ],
-  );
-
-  Widget _item(IconData icon, String title, String sub) => Card(
-    color: Colors.white,
-    child: ListTile(
-      leading: Icon(icon, color: purple),
-      title: Text(title),
-      subtitle: Text(sub),
-      trailing: const Icon(Icons.arrow_forward_ios, size: 16),
-    ),
-  );
-}
-
-class ProfilePage extends StatelessWidget {
-  const ProfilePage({super.key});
-
-  @override
-  Widget build(BuildContext context) => ListView(
-    padding: const EdgeInsets.all(16),
-    children: [
-      const Center(
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xfff5f3fa),
+      body: SafeArea(
         child: Column(
           children: [
-            CircleAvatar(
-              radius: 45,
-              backgroundColor: purple,
-              child: Icon(Icons.person, color: Colors.white, size: 50),
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                children: [
+                  const CircleAvatar(
+                    backgroundColor: Color(0xffd9c7ff),
+                    child: Icon(Icons.person, color: Colors.deepPurple),
+                  ),
+                  const SizedBox(width: 12),
+                  const Text('PlayVibe',
+                      style: TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold)),
+                  const Spacer(),
+                  const Icon(Icons.monetization_on,
+                      color: Colors.amber),
+                  const Text(' 0 '),
+                  const Icon(Icons.add_circle,
+                      color: Colors.pink),
+                ],
+              ),
             ),
-            SizedBox(height: 12),
-            Text('PlayVibe User',
-              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
-            Text('ID: 100001'),
-            SizedBox(height: 16),
+            const Padding(
+              padding: EdgeInsets.all(16),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  _Shortcut(Icons.emoji_events, 'Ranking'),
+                  _Shortcut(Icons.task_alt, 'Tasks'),
+                  _Shortcut(Icons.people, 'Friends'),
+                  _Shortcut(Icons.event, 'Events'),
+                ],
+              ),
+            ),
+            const Padding(
+              padding: EdgeInsets.all(16),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Text('Popular Games',
+                    style: TextStyle(
+                        fontSize: 21,
+                        fontWeight: FontWeight.bold)),
+              ),
+            ),
+            Expanded(
+              child: GridView.builder(
+                padding: const EdgeInsets.all(12),
+                itemCount: games.length,
+                gridDelegate:
+                    const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  childAspectRatio: 1.2,
+                  crossAxisSpacing: 12,
+                  mainAxisSpacing: 12,
+                ),
+                itemBuilder: (context, index) {
+                  final game = games[index];
+                  return Container(
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(
+                        colors: [
+                          Color(0xffe9d8ff),
+                          Color(0xffffe1ed)
+                        ],
+                      ),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(game[0],
+                            style: const TextStyle(fontSize: 42)),
+                        const SizedBox(height: 8),
+                        Text(game[1],
+                            style: const TextStyle(
+                                fontWeight: FontWeight.bold)),
+                        Text(game[2],
+                            style: const TextStyle(fontSize: 12)),
+                      ],
+                    ),
+                  );
+                },
+              ),
+            ),
           ],
         ),
       ),
-      Card(
-        color: Colors.white,
-        child: const Padding(
-          padding: EdgeInsets.all(18),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: [
-              Column(children: [Text('0'), Text('Friends')]),
-              Column(children: [Text('0'), Text('Followers')]),
-              Column(children: [Text('0'), Text('Gifts')]),
-            ],
-          ),
-        ),
-      ),
-      const SizedBox(height: 18),
-      _profileItem(Icons.account_balance_wallet, 'My Wallet'),
-      _profileItem(Icons.card_giftcard, 'My Gifts'),
-      _profileItem(Icons.favorite, 'My Friends'),
-      _profileItem(Icons.settings, 'Settings'),
-      _profileItem(Icons.shield, 'Privacy & Security'),
-    ],
-  );
+    );
+  }
+}
 
-  Widget _profileItem(IconData icon, String title) => Card(
-    color: Colors.white,
-    child: ListTile(
-      leading: Icon(icon, color: purple),
-      title: Text(title),
-      trailing: const Icon(Icons.arrow_forward_ios, size: 16),
-    ),
-  );
+class _Shortcut extends StatelessWidget {
+  final IconData icon;
+  final String label;
+
+  const _Shortcut(this.icon, this.label);
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        CircleAvatar(
+          backgroundColor: const Color(0xffe9dcff),
+          child: Icon(icon, color: Colors.deepPurple),
+        ),
+        const SizedBox(height: 5),
+        Text(label),
+      ],
+    );
+  }
+}
+
+class PlayVibeShell extends StatefulWidget {
+  const PlayVibeShell({super.key});
+
+  @override
+  State<PlayVibeShell> createState() => _PlayVibeShellState();
+}
+
+class _PlayVibeShellState extends State<PlayVibeShell> {
+  int selected = 0;
+
+  final pages = const [
+    GamesHome(),
+    VoiceHome(),
+    ChatHome(),
+    DiscoverHome(),
+    ProfileHome(),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: pages[selected],
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: selected,
+        type: BottomNavigationBarType.fixed,
+        selectedItemColor: const Color(0xff8151dc),
+        unselectedItemColor: Colors.grey,
+        onTap: (index) => setState(() => selected = index),
+        items: const [
+          BottomNavigationBarItem(
+              icon: Icon(Icons.sports_esports), label: 'WePlay'),
+          BottomNavigationBarItem(
+              icon: Icon(Icons.mic), label: 'Voice Room'),
+          BottomNavigationBarItem(
+              icon: Icon(Icons.chat_bubble), label: 'Chats'),
+          BottomNavigationBarItem(
+              icon: Icon(Icons.explore), label: 'Discover'),
+          BottomNavigationBarItem(
+              icon: Icon(Icons.person), label: 'Me'),
+        ],
+      ),
+    );
+  }
+}
+
+class VoiceHome extends StatelessWidget {
+  const VoiceHome({super.key});
+
+  @override
+  Widget build(BuildContext context) => const Center(
+      child: Text('Voice Rooms', style: TextStyle(fontSize: 24)));
+}
+
+class ChatHome extends StatelessWidget {
+  const ChatHome({super.key});
+
+  @override
+  Widget build(BuildContext context) =>
+      const Center(child: Text('Chats'));
+}
+
+class DiscoverHome extends StatelessWidget {
+  const DiscoverHome({super.key});
+
+  @override
+  Widget build(BuildContext context) =>
+      const Center(child: Text('Discover Moments'));
+}
+
+class ProfileHome extends StatelessWidget {
+  const ProfileHome({super.key});
+
+  @override
+  Widget build(BuildContext context) =>
+      const Center(child: Text('My Profile'));
 }
