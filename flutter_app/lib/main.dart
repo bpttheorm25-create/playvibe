@@ -28,7 +28,7 @@ class MainShell extends StatefulWidget {
 
 class _MainShellState extends State<MainShell> {
   int tab = 0;
-  final pages = const [HomePage(), RoomsPage(), GamesPage(), WalletPage(), ProfilePage()];
+  final pages = const [HomePage(), RoomsPage(), GamesPage(), WalletPage(), ProfilePage(), FamilyPage()];
 
   @override
   Widget build(BuildContext context) {
@@ -43,6 +43,7 @@ class _MainShellState extends State<MainShell> {
           NavigationDestination(icon: Icon(Icons.sports_esports), label: 'Games'),
           NavigationDestination(icon: Icon(Icons.diamond_outlined), label: 'Wallet'),
           NavigationDestination(icon: Icon(Icons.person_outline), label: 'Profile'),
+        NavigationDestination(icon: Icon(Icons.groups_3_outlined), label: 'Family'),
         ],
       ),
     );
@@ -259,3 +260,199 @@ class _CreateRoomDialogState extends State<CreateRoomDialog> {
     ],
   );
 }
+
+
+class FamilyPage extends StatefulWidget {
+  const FamilyPage({super.key});
+
+  @override
+  State<FamilyPage> createState() => _FamilyPageState();
+}
+
+class _FamilyPageState extends State<FamilyPage> {
+  int gold = 100;
+  int activity = 2450;
+
+  final members = [
+    ['👑', 'VibeLeader', 'Family Leader'],
+    ['💎', 'StarPlayer', 'Vice Leader'],
+    ['🎮', 'GameMaster', 'Member'],
+    ['🌸', 'SweetSoul', 'Member'],
+    ['🔥', 'ProPlayer', 'Member'],
+  ];
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(
+      title: const Text('PlayVibe Family'),
+      actions: [
+        IconButton(
+          icon: const Icon(Icons.settings),
+          onPressed: () => showDialog(
+            context: context,
+            builder: (_) => const AlertDialog(
+              title: Text('Family Settings'),
+              content: Text('Demo family management settings'),
+            ),
+          ),
+        ),
+      ],
+    ),
+    body: ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        Container(
+          padding: const EdgeInsets.all(22),
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(
+              colors: [Color(0xFF673AB7), Color(0xFFEC407A)],
+            ),
+            borderRadius: BorderRadius.circular(24),
+          ),
+          child: const Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('👑  FAMILY LEVEL 5',
+                style: TextStyle(color: Colors.white70)),
+              SizedBox(height: 10),
+              Text('Dream Team',
+                style: TextStyle(color: Colors.white,
+                  fontSize: 27, fontWeight: FontWeight.bold)),
+              Text('ID: 825190  •  25 Members',
+                style: TextStyle(color: Colors.white)),
+              SizedBox(height: 18),
+              LinearProgressIndicator(value: 0.65,
+                backgroundColor: Colors.white30,
+                color: Colors.amber),
+              SizedBox(height: 8),
+              Text('2450 / 3800 Activity Points',
+                style: TextStyle(color: Colors.white)),
+            ],
+          ),
+        ),
+        const SizedBox(height: 20),
+        Card(
+          child: ListTile(
+            leading: const CircleAvatar(
+              backgroundColor: Colors.amber,
+              child: Icon(Icons.savings, color: Colors.white)),
+            title: const Text('Family Fund',
+              style: TextStyle(fontWeight: FontWeight.bold)),
+            subtitle: Text('$gold Gold  •  Demo balance'),
+            trailing: FilledButton(
+              onPressed: () => showDialog(
+                context: context,
+                builder: (_) => AlertDialog(
+                  title: const Text('Donate Gold'),
+                  content: const Text('Donate 10 Gold to Family Fund?'),
+                  actions: [
+                    TextButton(
+                      onPressed: () => Navigator.pop(context),
+                      child: const Text('Cancel')),
+                    FilledButton(
+                      onPressed: () {
+                        Navigator.pop(context);
+                        setState(() {
+                          if (gold >= 10) {
+                            gold -= 10;
+                            activity += 10;
+                          }
+                        });
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(content: Text('Demo donation completed')));
+                      },
+                      child: const Text('Donate')),
+                  ],
+                ),
+              ),
+              child: const Text('Donate'),
+            ),
+          ),
+        ),
+        const SizedBox(height: 16),
+        const SectionTitle('Weekly Family Rewards'),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Wrap(
+              spacing: 14,
+              runSpacing: 14,
+              children: [
+                _reward('🎁', '100 Points'),
+                _reward('💎', '200 Points'),
+                _reward('👑', '500 Points'),
+                _reward('🌟', '1000 Points'),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 16),
+        const SectionTitle('Family Tasks'),
+        _task(Icons.login, 'Daily Login', 'Login to PlayVibe', 'Claim'),
+        _task(Icons.mic, 'Voice Room', 'Spend 30 minutes chatting', 'Go'),
+        _task(Icons.favorite, 'Help Family', 'Donate 10 Gold', 'Done'),
+        _task(Icons.sports_esports, 'Play Together', 'Play a party game', 'Go'),
+        const SizedBox(height: 16),
+        const SectionTitle('Family Members'),
+        ...members.map((m) => Card(
+          child: ListTile(
+            leading: CircleAvatar(child: Text(m[0])),
+            title: Text(m[1]),
+            subtitle: Text(m[2]),
+            trailing: const Icon(Icons.chevron_right),
+          ),
+        )),
+        const SizedBox(height: 16),
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.casino, color: Colors.purple),
+            title: const Text('Family Gacha'),
+            subtitle: const Text('Explore family lucky rewards'),
+            trailing: const Icon(Icons.arrow_forward_ios),
+            onTap: () => showDialog(
+              context: context,
+              builder: (_) => const AlertDialog(
+                title: Text('Family Gacha 🎰'),
+                content: Text('Family reward draw preview.'),
+              ),
+            ),
+          ),
+        ),
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.campaign),
+            title: const Text('Family Announcement'),
+            subtitle: const Text('Welcome to our PlayVibe family!'),
+          ),
+        ),
+      ],
+    ),
+  );
+
+  Widget _reward(String emoji, String label) => Container(
+    width: 125,
+    padding: const EdgeInsets.all(12),
+    decoration: BoxDecoration(
+      color: const Color(0xFFF3E9FF),
+      borderRadius: BorderRadius.circular(16),
+    ),
+    child: Column(children: [
+      Text(emoji, style: const TextStyle(fontSize: 32)),
+      const SizedBox(height: 8),
+      Text(label, style: const TextStyle(fontWeight: FontWeight.bold)),
+    ]),
+  );
+
+  Widget _task(IconData icon, String title, String subtitle, String button) =>
+    Card(child: ListTile(
+      leading: Icon(icon, color: Colors.deepPurple),
+      title: Text(title),
+      subtitle: Text(subtitle),
+      trailing: TextButton(
+        onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('$title demo task'))),
+        child: Text(button),
+      ),
+    ));
+}
+
