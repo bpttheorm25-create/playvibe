@@ -1,4 +1,4 @@
-name: Build PlayVibe APK
+name: PlayVibe Android APK
 
 on:
   push:
@@ -10,28 +10,27 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout code
+      - name: Checkout project
         uses: actions/checkout@v4
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
+          flutter-version: '3.24.5'
           channel: stable
 
-      - name: Generate Android project files
-        working-directory: flutter_app
-        run: flutter create --platforms=android .
-
-      - name: Get dependencies
-        working-directory: flutter_app
-        run: flutter pub get
+      - name: Install dependencies
+        run: |
+          cd flutter_app
+          flutter pub get
 
       - name: Build APK
-        working-directory: flutter_app
-        run: flutter build apk --release
+        run: |
+          cd flutter_app
+          flutter build apk --release
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: PlayVibe-APK
+          name: PlayVibe-Android-APK
           path: flutter_app/build/app/outputs/flutter-apk/app-release.apk
