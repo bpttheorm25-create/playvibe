@@ -1,0 +1,261 @@
+import 'package:flutter/material.dart';
+
+void main() => runApp(const PlayVibeApp());
+
+class PlayVibeApp extends StatelessWidget {
+  const PlayVibeApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'PlayVibe',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF7C4DFF)),
+        useMaterial3: true,
+        scaffoldBackgroundColor: const Color(0xFFF7F5FF),
+      ),
+      home: const MainShell(),
+    );
+  }
+}
+
+class MainShell extends StatefulWidget {
+  const MainShell({super.key});
+  @override
+  State<MainShell> createState() => _MainShellState();
+}
+
+class _MainShellState extends State<MainShell> {
+  int tab = 0;
+  final pages = const [HomePage(), RoomsPage(), GamesPage(), WalletPage(), ProfilePage()];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(child: pages[tab]),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: tab,
+        onDestinationSelected: (value) => setState(() => tab = value),
+        destinations: const [
+          NavigationDestination(icon: Icon(Icons.home_outlined), label: 'Home'),
+          NavigationDestination(icon: Icon(Icons.mic_none), label: 'Rooms'),
+          NavigationDestination(icon: Icon(Icons.sports_esports), label: 'Games'),
+          NavigationDestination(icon: Icon(Icons.diamond_outlined), label: 'Wallet'),
+          NavigationDestination(icon: Icon(Icons.person_outline), label: 'Profile'),
+        ],
+      ),
+    );
+  }
+}
+
+class HomePage extends StatelessWidget {
+  const HomePage({super.key});
+  @override
+  Widget build(BuildContext context) => ListView(
+    padding: const EdgeInsets.all(18),
+    children: [
+      Row(children: [
+        const Expanded(child: Text('PlayVibe', style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900))),
+        IconButton(onPressed: () {}, icon: const Icon(Icons.notifications_none)),
+        const CircleAvatar(child: Icon(Icons.person)),
+      ]),
+      const SizedBox(height: 16),
+      Container(
+        padding: const EdgeInsets.all(20),
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(colors: [Color(0xFF7C4DFF), Color(0xFFFF72B6)]),
+          borderRadius: BorderRadius.circular(24),
+        ),
+        child: const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('Meet • Talk • Play', style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold)),
+          SizedBox(height: 8),
+          Text('Find your people in live voice rooms.', style: TextStyle(color: Colors.white)),
+          SizedBox(height: 16),
+          Text('🎙  Explore voice rooms  →', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+        ]),
+      ),
+      const SizedBox(height: 22),
+      const SectionTitle('Popular rooms'),
+      const RoomCard(name: 'Friends Lounge', topic: 'Meet new friends', members: 8, color: Color(0xFFE9DFFF)),
+      const RoomCard(name: 'Music & Chill', topic: 'Songs and chatting', members: 5, color: Color(0xFFFFE0EE)),
+      const RoomCard(name: 'Game Night', topic: 'Party games', members: 10, color: Color(0xFFDDF6E8)),
+      const SizedBox(height: 18),
+      const SectionTitle('Quick games'),
+      const Wrap(spacing: 10, runSpacing: 10, children: [
+        GameTile(icon: Icons.casino, title: 'Ludo'),
+        GameTile(icon: Icons.quiz, title: 'Quiz'),
+        GameTile(icon: Icons.draw, title: 'Draw & Guess'),
+        GameTile(icon: Icons.groups, title: 'Werewolf'),
+      ]),
+    ],
+  );
+}
+
+class RoomsPage extends StatelessWidget {
+  const RoomsPage({super.key});
+  @override
+  Widget build(BuildContext context) => ListView(padding: const EdgeInsets.all(18), children: [
+    const SectionTitle('Voice rooms'),
+    const Text('Join a room or create your own community.'),
+    const SizedBox(height: 16),
+    const RoomCard(name: 'Friends Lounge', topic: 'Meet new friends', members: 8, color: Color(0xFFE9DFFF)),
+    const RoomCard(name: 'Music & Chill', topic: 'Songs and chatting', members: 5, color: Color(0xFFFFE0EE)),
+    const RoomCard(name: 'Game Night', topic: 'Party games', members: 10, color: Color(0xFFDDF6E8)),
+    const SizedBox(height: 12),
+    FilledButton.icon(onPressed: () => showDialog(context: context, builder: (_) => const CreateRoomDialog()),
+      icon: const Icon(Icons.add), label: const Text('Create room')),
+  ]);
+}
+
+class GamesPage extends StatelessWidget {
+  const GamesPage({super.key});
+  @override
+  Widget build(BuildContext context) => ListView(padding: const EdgeInsets.all(18), children: [
+    const SectionTitle('Party games'),
+    const Text('Game tiles are UI placeholders. Multiplayer logic comes in the next stage.'),
+    const SizedBox(height: 18),
+    const Wrap(spacing: 12, runSpacing: 12, children: [
+      GameTile(icon: Icons.casino, title: 'Ludo'),
+      GameTile(icon: Icons.quiz, title: 'Quiz'),
+      GameTile(icon: Icons.draw, title: 'Draw & Guess'),
+      GameTile(icon: Icons.groups, title: 'Werewolf'),
+    ]),
+  ]);
+}
+
+class WalletPage extends StatelessWidget {
+  const WalletPage({super.key});
+  @override
+  Widget build(BuildContext context) => ListView(padding: const EdgeInsets.all(18), children: [
+    const SectionTitle('Wallet & VIP'),
+    Card(child: Padding(padding: const EdgeInsets.all(22), child: Column(children: const [
+      Icon(Icons.diamond, size: 48, color: Color(0xFF7C4DFF)),
+      SizedBox(height: 8), Text('0 Coins', style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold)),
+      Text('Demo wallet — no real purchases enabled'),
+    ]))),
+    const ListTile(leading: Icon(Icons.card_giftcard), title: Text('Send gifts'), subtitle: Text('Coming in a later build')),
+    const ListTile(leading: Icon(Icons.workspace_premium), title: Text('VIP membership'), subtitle: Text('Coming in a later build')),
+  ]);
+}
+
+class ProfilePage extends StatelessWidget {
+  const ProfilePage({super.key});
+  @override
+  Widget build(BuildContext context) => ListView(padding: const EdgeInsets.all(18), children: [
+    const SectionTitle('My profile'),
+    const SizedBox(height: 16),
+    const Center(child: CircleAvatar(radius: 42, child: Icon(Icons.person, size: 42))),
+    const SizedBox(height: 12),
+    const Center(child: Text('Guest Player', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold))),
+    const Center(child: Text('ID: DEMO-001')),
+    const SizedBox(height: 20),
+    const ListTile(leading: Icon(Icons.edit), title: Text('Edit profile')),
+    const ListTile(leading: Icon(Icons.people), title: Text('Friends')),
+    const ListTile(leading: Icon(Icons.settings), title: Text('Settings')),
+    const ListTile(leading: Icon(Icons.shield), title: Text('Safety & privacy')),
+  ]);
+}
+
+class RoomCard extends StatelessWidget {
+  final String name, topic;
+  final int members;
+  final Color color;
+  const RoomCard({super.key, required this.name, required this.topic, required this.members, required this.color});
+  @override
+  Widget build(BuildContext context) => Card(
+    margin: const EdgeInsets.only(bottom: 12),
+    child: ListTile(
+      contentPadding: const EdgeInsets.all(12),
+      leading: CircleAvatar(backgroundColor: color, child: const Icon(Icons.mic, color: Colors.deepPurple)),
+      title: Text(name, style: const TextStyle(fontWeight: FontWeight.bold)),
+      subtitle: Text('$topic\n🎙 $members online • 12 seats'),
+      isThreeLine: true,
+      trailing: const Icon(Icons.chevron_right),
+      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => RoomDetailPage(roomName: name))),
+    ),
+  );
+}
+
+class RoomDetailPage extends StatefulWidget {
+  final String roomName;
+  const RoomDetailPage({super.key, required this.roomName});
+  @override
+  State<RoomDetailPage> createState() => _RoomDetailPageState();
+}
+class _RoomDetailPageState extends State<RoomDetailPage> {
+  bool muted = false;
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: Text(widget.roomName)),
+    body: Padding(padding: const EdgeInsets.all(20), child: Column(children: [
+      const Text('Voice room preview', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+      const SizedBox(height: 18),
+      const Wrap(spacing: 18, runSpacing: 18, children: [
+        CircleAvatar(radius: 34, child: Icon(Icons.person)),
+        CircleAvatar(radius: 34, child: Icon(Icons.person)),
+        CircleAvatar(radius: 34, child: Icon(Icons.person)),
+        CircleAvatar(radius: 34, child: Icon(Icons.person)),
+      ]),
+      const Spacer(),
+      const Text('Audio is not connected in this starter build. LiveKit integration is the next step.'),
+      const SizedBox(height: 18),
+      Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
+        IconButton.filled(onPressed: () => setState(() => muted = !muted),
+          icon: Icon(muted ? Icons.mic_off : Icons.mic), tooltip: 'Toggle mic'),
+        IconButton.filledTonal(onPressed: () {}, icon: const Icon(Icons.chat_bubble_outline)),
+        IconButton.filledTonal(onPressed: () {}, icon: const Icon(Icons.card_giftcard)),
+        IconButton.filled(onPressed: () => Navigator.pop(context), icon: const Icon(Icons.call_end)),
+      ]),
+    ])),
+  );
+}
+
+class GameTile extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  const GameTile({super.key, required this.icon, required this.title});
+  @override
+  Widget build(BuildContext context) => SizedBox(width: 145, child: Card(
+    child: Padding(padding: const EdgeInsets.all(18), child: Column(children: [
+      Icon(icon, size: 36, color: const Color(0xFF7C4DFF)),
+      const SizedBox(height: 10),
+      Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
+    ])),
+  ));
+}
+
+class SectionTitle extends StatelessWidget {
+  final String text;
+  const SectionTitle(this.text, {super.key});
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 12),
+    child: Text(text, style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w800)),
+  );
+}
+
+class CreateRoomDialog extends StatefulWidget {
+  const CreateRoomDialog({super.key});
+  @override
+  State<CreateRoomDialog> createState() => _CreateRoomDialogState();
+}
+class _CreateRoomDialogState extends State<CreateRoomDialog> {
+  final controller = TextEditingController();
+  @override
+  void dispose() { controller.dispose(); super.dispose(); }
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+    title: const Text('Create voice room'),
+    content: TextField(controller: controller, decoration: const InputDecoration(labelText: 'Room name')),
+    actions: [
+      TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+      FilledButton(onPressed: () {
+        if (controller.text.trim().isNotEmpty) {
+          Navigator.pop(context);
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Room "${controller.text.trim()}" created in demo UI')));
+        }
+      }, child: const Text('Create')),
+    ],
+  );
+}
