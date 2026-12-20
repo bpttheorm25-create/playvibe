@@ -1063,3 +1063,236 @@ class BFFCertificate extends StatelessWidget {
     );
   }
 }
+
+class FamilyGachaScreen extends StatefulWidget {
+  const FamilyGachaScreen({super.key});
+
+  @override
+  State<FamilyGachaScreen> createState() => _FamilyGachaScreenState();
+}
+
+class _FamilyGachaScreenState extends State<FamilyGachaScreen> {
+  int familyFund = 5000;
+  int gachaCards = 10;
+  bool dailyFreeUsed = false;
+  String reward = 'Tap Roll to reveal your reward';
+
+  final rewards = [
+    '100 Gold',
+    '500 Gold',
+    '1,000 Gold',
+    'Family Coins',
+    'Premium Gift Chest',
+    'Exclusive Avatar Frame',
+    'Entrance Effect',
+    'Special Chat Bubble',
+    'Limited Title',
+    'Moments Decoration',
+  ];
+
+  void roll(int count) {
+    setState(() {
+      if (count == 1 && !dailyFreeUsed) {
+        dailyFreeUsed = true;
+      } else {
+        if (gachaCards < count) {
+          showMessage(context, 'Not enough Gacha Cards');
+          return;
+        }
+        gachaCards -= count;
+      }
+
+      reward = rewards[
+          DateTime.now().millisecondsSinceEpoch % rewards.length];
+    });
+
+    showDialog(
+      context: context,
+      builder: (_) => AlertDialog(
+        title: const Text('🎉 Gacha Reward'),
+        content: Text(reward,
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 24)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Collect'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void donate(int amount) {
+    setState(() {
+      familyFund += amount;
+    });
+    showMessage(context, '$amount Gold added to Family Fund');
+  }
+
+  void chargeDailyFee() {
+    setState(() {
+      if (familyFund >= 1000) {
+        familyFund -= 1000;
+        showMessage(context, 'Daily Gacha service fee deducted');
+      } else {
+        showMessage(context, 'Family Fund needs 1,000 Gold');
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFFF6F0FF),
+      appBar: AppBar(
+        title: const Text('Family Gacha'),
+        backgroundColor: purple,
+        foregroundColor: Colors.white,
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Container(
+            padding: const EdgeInsets.all(22),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                colors: [Color(0xFF9C73F5), Color(0xFF542B9B)],
+              ),
+              borderRadius: BorderRadius.circular(24),
+            ),
+            child: Column(
+              children: [
+                const Text('🎰',
+                    style: TextStyle(fontSize: 65)),
+                const Text(
+                  'LUCKY FAMILY GACHA',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  'Family Fund: $familyFund Gold',
+                  style: const TextStyle(
+                    color: gold,
+                    fontSize: 18,
+                  ),
+                ),
+                Text(
+                  'Gacha Cards: $gachaCards',
+                  style: const TextStyle(color: Colors.white),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 20),
+          const Text(
+            'Daily Service Fee: 1,000 Gold',
+            style: TextStyle(fontWeight: FontWeight.bold),
+          ),
+          const Text(
+            'The fee is deducted only when the Family Fund has enough Gold.',
+          ),
+          const SizedBox(height: 12),
+          FilledButton(
+            onPressed: chargeDailyFee,
+            child: const Text('Deduct Daily Fee'),
+          ),
+          const SizedBox(height: 20),
+          const Text(
+            'Donate to Family Fund',
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          ),
+          Wrap(
+            spacing: 8,
+            children: [100, 500, 5000].map((amount) {
+              return ElevatedButton(
+                onPressed: () => donate(amount),
+                child: Text('$amount Gold'),
+              );
+            }).toList(),
+          ),
+          const SizedBox(height: 20),
+          const Text(
+            'Gacha Rewards',
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          ),
+          GridView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: rewards.length,
+            gridDelegate:
+                const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              childAspectRatio: 1.4,
+              crossAxisSpacing: 10,
+              mainAxisSpacing: 10,
+            ),
+            itemBuilder: (context, index) {
+              return Container(
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    colors: [
+                      Color(0xFFE5D7FF),
+                      Color(0xFFFFE0F0),
+                    ],
+                  ),
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Text('🎁',
+                        style: TextStyle(fontSize: 30)),
+                    Text(
+                      rewards[index],
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
+          const SizedBox(height: 20),
+          FilledButton(
+            onPressed: dailyFreeUsed ? null : () => roll(1),
+            child: const Text('Daily Free Roll'),
+          ),
+          Row(
+            children: [
+              Expanded(
+                child: FilledButton(
+                  onPressed: () => roll(1),
+                  child: const Text('Roll ×1'),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: FilledButton(
+                  onPressed: () => roll(10),
+                  child: const Text('Roll ×10'),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 15),
+          Text(
+            reward,
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              fontSize: 18,
+              color: purple,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
